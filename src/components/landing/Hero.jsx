@@ -143,13 +143,21 @@ export default function Hero() {
         </div>
 
         <Suspense fallback={null}>
-          <HeroMobileGallery reducedMotion={reducedMotion} onPlay={playVideo} />
+          <HeroMobileGallery
+            reducedMotion={reducedMotion}
+            onPlay={playVideo}
+            suspended={playing !== null}
+          />
         </Suspense>
       </div>
 
       <div className="mt-auto">
         <Suspense fallback={null}>
-          <HeroArcGallery reducedMotion={reducedMotion} onPlay={playVideo} />
+          <HeroArcGallery
+            reducedMotion={reducedMotion}
+            onPlay={playVideo}
+            suspended={playing !== null}
+          />
         </Suspense>
       </div>
       {playing ? (

@@ -33,7 +33,11 @@ function arcTransform(rel) {
   return `translateX(${x}px) translateY(${p.y}px) translateZ(${p.z}px) rotateY(${p.rotY}deg) rotateX(${p.rotX}deg)`;
 }
 
-export default function HeroArcGallery({ reducedMotion = false, onPlay }) {
+export default function HeroArcGallery({
+  reducedMotion = false,
+  onPlay,
+  suspended = false,
+}) {
   const navigate = useNavigate();
   const [paused, setPaused] = useState(false);
   const [scroll, setScroll] = useState(0);
@@ -117,7 +121,7 @@ export default function HeroArcGallery({ reducedMotion = false, onPlay }) {
                 type="button"
                 onClick={() => {
                   if (!isActive) return;
-                  if (frame.youtubeId) onPlay?.(frame);
+                  if (frame.youtubeId || frame.fullSrc) onPlay?.(frame);
                   else executeHeroFrameAction(frame, navigate);
                 }}
                 tabIndex={isActive ? 0 : -1}
@@ -138,7 +142,7 @@ export default function HeroArcGallery({ reducedMotion = false, onPlay }) {
               >
                 <HeroFrameMedia
                   frame={frame}
-                  allowVideo={videosReady && isActive}
+                  allowVideo={videosReady && !suspended && isActive}
                   delay={Math.round(Math.abs(rel) * 350)}
                   width={CARD_W}
                   height={CARD_H}

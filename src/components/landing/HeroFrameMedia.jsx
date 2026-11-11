@@ -27,9 +27,9 @@ export default function HeroFrameMedia({
   const [ytMounted, setYtMounted] = useState(false);
   const ytRef = useRef(null);
 
-  // YouTube players mount staggered (by `delay`) and unmount when disallowed.
+  // Players mount staggered (by `delay`) and unmount when disallowed.
   useEffect(() => {
-    if (frame.type !== "youtube") return undefined;
+    if (frame.type !== "youtube" && frame.type !== "local") return undefined;
     if (!allowVideo) {
       setYtMounted(false);
       setYtReady(false);
@@ -142,6 +142,40 @@ export default function HeroFrameMedia({
             onLoad={onYtLoad}
             className={`pointer-events-none absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 border-0 transition-opacity duration-500 ${ytReady ? "opacity-100" : "opacity-0"}`}
             style={playerStyle}
+          />
+        ) : null}
+      </>
+    );
+  }
+
+  if (frame.type === "local") {
+    const pos = { objectPosition: frame.objectPosition };
+    return (
+      <>
+        <img
+          src={frame.src}
+          alt=""
+          width={width}
+          height={height}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          fetchPriority="low"
+          className={className}
+          style={pos}
+        />
+        {allowVideo && ytMounted ? (
+          <video
+            src={frame.loopSrc}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden
+            tabIndex={-1}
+            onPlaying={() => setYtReady(true)}
+            className={`pointer-events-none absolute inset-0 size-full object-cover transition-opacity duration-500 ${ytReady ? "opacity-100" : "opacity-0"}`}
+            style={pos}
           />
         ) : null}
       </>
