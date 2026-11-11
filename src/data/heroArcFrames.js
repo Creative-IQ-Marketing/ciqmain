@@ -1,6 +1,4 @@
-import debsPoster from "../assets/hero/debs-steven-poster.webp";
-import debsLoop from "../assets/hero/debs-steven-loop.mp4";
-import debsFull from "../assets/hero/debs-steven-full.mp4";
+import ytDebs from "../assets/hero/yt-D015yb4_pxc.webp";
 import ytMeet from "../assets/hero/yt-ufFXuOMHZtE.webp";
 import ytAds from "../assets/hero/yt-V7ks3XgXJWU.webp";
 import ytWebsite from "../assets/hero/yt-azxqmT5QLxo.webp";
@@ -18,8 +16,7 @@ export const YOUTUBE_CHANNEL_URL =
  * self-hosted crops of the YouTube thumbnails.
  */
 export const HERO_ARC_FRAMES = [
-  // Self-hosted (no YouTube): a muted loop on the card, the full video on click.
-  { id: "debs", label: "DEBS Insurance", type: "local", src: debsPoster, loopSrc: debsLoop, fullSrc: debsFull, objectPosition: "72% 50%" },
+  { id: "yt-debs", label: "DEBS Insurance", type: "youtube", youtubeId: "D015yb4_pxc", src: ytDebs },
   { id: "yt-meet", label: "Meet CreativeIQ", type: "youtube", youtubeId: "ufFXuOMHZtE", vertical: true, src: ytMeet },
   { id: "yt-ads", label: "Why ads don't convert", type: "youtube", youtubeId: "V7ks3XgXJWU", vertical: true, src: ytAds },
   { id: "yt-website", label: "Website as a salesperson", type: "youtube", youtubeId: "azxqmT5QLxo", vertical: true, src: ytWebsite },

@@ -47,18 +47,13 @@ function GalleryTile({
   );
 }
 
-export default function HeroMobileGallery({
-  reducedMotion = false,
-  onPlay,
-  suspended = false,
-}) {
+export default function HeroMobileGallery({ reducedMotion = false, onPlay }) {
   const navigate = useNavigate();
   const framerReduced = useReducedMotion();
   const reduce = reducedMotion || framerReduced;
-  const videosReady =
-    useHeroVideosReady("(max-width: 1023px)") && !suspended;
+  const videosReady = useHeroVideosReady("(max-width: 1023px)");
   const select = (f) =>
-    f.youtubeId || f.fullSrc
+    f.youtubeId
       ? onPlay?.(f)
       : executeHeroFrameAction(f, navigate, "hero_mobile_frame");
   const featured = HERO_ARC_FRAMES[0];

@@ -43,25 +43,13 @@ export default function HeroVideoModal({ frame, onClose }) {
         <div
           className={`${frameClass} max-w-full overflow-hidden rounded-[var(--radius-card)] bg-black shadow-2xl`}
         >
-          {frame.fullSrc ? (
-            <video
-              src={frame.fullSrc}
-              poster={frame.src}
-              controls
-              autoPlay
-              playsInline
-              preload="metadata"
-              className="h-full w-full bg-black"
-            />
-          ) : (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${frame.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`}
-              title={frame.label}
-              className="h-full w-full border-0"
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-            />
-          )}
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${frame.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`}
+            title={frame.label}
+            className="h-full w-full border-0"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
         </div>
         <a
           href={YOUTUBE_CHANNEL_URL}
