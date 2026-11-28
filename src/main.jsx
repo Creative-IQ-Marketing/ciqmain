@@ -26,7 +26,11 @@ function stylesReady() {
 }
 
 stylesReady().then(() => {
-  createRoot(document.getElementById("root")).render(
+  const rootEl = document.getElementById("root");
+  // Drop the build-time markup marker (see scripts/ssr-render.mjs); the app
+  // renders the same page fresh.
+  rootEl.removeAttribute("data-ssr");
+  createRoot(rootEl).render(
     <StrictMode>
       <BrowserRouter>
         <LazyMotion features={loadMotionFeatures}>

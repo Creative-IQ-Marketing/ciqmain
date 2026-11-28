@@ -19,7 +19,11 @@ if (!existsSync(join(dataDir, "index.json"))) {
   process.exit(0);
 }
 
-const shell = readFileSync(join(dist, "index.html"), "utf8").replace(
+const cachedShell = join(root, "node_modules", ".cache", "prerender-shell.html");
+const shell = readFileSync(
+  existsSync(cachedShell) ? cachedShell : join(dist, "index.html"),
+  "utf8",
+).replace(
   /<script type="application\/ld\+json" data-prerender="page">[\s\S]*?<\/script>\s*/i,
   "",
 );

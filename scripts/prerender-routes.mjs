@@ -14,11 +14,17 @@ import {
   toCanonical,
 } from "./seo-catalog.mjs";
 import { escapeAttr, setLink, setMeta } from "./html-seo.mjs";
+import { fillRoot, renderRoute } from "./ssr-render.mjs";
 import { faqItemsForPage } from "../src/data/faqs.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(root, "dist");
 const shell = readFileSync(join(distDir, "index.html"), "utf8");
+// prerender-blog.mjs needs the untouched shell (empty root), so keep a copy
+// outside dist before the home page is written over it.
+const shellCache = join(root, "node_modules", ".cache", "prerender-shell.html");
+mkdirSync(dirname(shellCache), { recursive: true });
+writeFileSync(shellCache, shell, "utf8");
 
 function breadcrumbJsonLd(page) {
   if (!page.breadcrumbs?.length) return null;
@@ -158,8 +164,11 @@ function injectPageSeo(html, page) {
   return next.replace("</head>", `    ${jsonLd}\n  </head>`);
 }
 
+let rendered = 0;
 for (const page of SEO_PAGES) {
-  const html = injectPageSeo(shell, page);
+  const markup = page.noindex ? "" : await renderRoute(page.path);
+  if (markup) rendered += 1;
+  const html = fillRoot(injectPageSeo(shell, page), markup);
   if (page.path === "/") {
     writeFileSync(join(distDir, "index.html"), html, "utf8");
   } else {
@@ -169,4 +178,6 @@ for (const page of SEO_PAGES) {
   }
 }
 
-console.log(`Prerendered ${SEO_PAGES.length} route HTML shells into dist/`);
+console.log(
+  `Prerendered ${SEO_PAGES.length} route HTML shells into dist/ (${rendered} with page content)`,
+);

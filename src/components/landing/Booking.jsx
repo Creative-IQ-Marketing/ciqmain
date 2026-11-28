@@ -14,9 +14,9 @@ export default function Booking() {
           <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--c-text-muted)]">
             Google Calendar
           </p>
-          <h2 className="mt-3 font-sans text-[clamp(1.8rem,3.5vw,2.8rem)] font-extrabold tracking-[-0.04em] text-[var(--c-ink)]">
-            Pick a time.
-          </h2>
+          <h1 className="mt-3 font-sans text-[clamp(1.8rem,3.5vw,2.8rem)] font-extrabold tracking-[-0.04em] text-[var(--c-ink)]">
+            Book a strategy call.
+          </h1>
           <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-[var(--c-text-secondary)]">
             The calendar opens in Google. Choose a slot for a strategy call — goals, SEO, web, content, and the system that fits.
           </p>
