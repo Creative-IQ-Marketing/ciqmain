@@ -223,6 +223,75 @@ export async function submitAiSeoGuideLead({
   return { success: true, contact: data.contact || data };
 }
 
+/** Tags that mark a lead as coming from the $599 holiday website special. */
+export const HOLIDAY_WEBSITE_TAGS = [
+  "holiday_bonus",
+  "holiday_website_599",
+  "website_form",
+  "ciqmain_website",
+];
+
+/**
+ * Holiday special: $599 holiday website. Upserts the contact, then adds the
+ * holiday tags on their own (additive), so a returning contact keeps the tags
+ * they already had and still shows up under holiday_bonus.
+ */
+export async function submitHolidayWebsiteLead({
+  name,
+  email,
+  phone,
+  businessName,
+  website,
+  consent,
+  pagePath = "",
+}) {
+  const cleanEmail = normalizeEmail(email);
+  if (!cleanEmail) {
+    throw new Error("A valid email is required.");
+  }
+  const tags = consent
+    ? [...HOLIDAY_WEBSITE_TAGS, "consent_given"]
+    : [...HOLIDAY_WEBSITE_TAGS];
+
+  const details = [
+    "Holiday special: $599 holiday website",
+    businessName ? `Business: ${businessName}` : "",
+    website ? `Current site: ${website}` : "",
+  ]
+    .filter(Boolean)
+    .join(" | ");
+
+  const contactData = {
+    name: name?.trim() || undefined,
+    email: cleanEmail,
+    phone: phone?.trim() || undefined,
+    companyName: businessName?.trim() || undefined,
+    website: website?.trim() || undefined,
+    locationId: GHL_LOCATION_ID,
+    tags,
+    source: "Holiday $599 website",
+    customFields: [
+      { key: "source", field_value: "holiday_website_599" },
+      { key: "service", field_value: "$599 holiday website" },
+      {
+        key: "message",
+        field_value: pagePath ? `${details} (from ${pagePath})` : details,
+      },
+    ],
+  };
+
+  const data = await makeGHLRequest("/contacts/upsert", "POST", contactData);
+  const contact = data.contact || data;
+  if (contact?.id) {
+    try {
+      await makeGHLRequest(`/contacts/${contact.id}/tags`, "POST", { tags });
+    } catch {
+      // The upsert already carries the tags; this is a belt-and-braces add.
+    }
+  }
+  return { success: true, contact };
+}
+
 export async function subscribeContactToNewsletter(email, context = {}) {
   const cleanEmail = normalizeEmail(email);
   if (!cleanEmail) {

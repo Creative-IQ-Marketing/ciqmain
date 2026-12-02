@@ -1,0 +1,28 @@
+/* CIQ holiday special: a quiet fade and rise, Apple-style. */
+.ciq-tile {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 900ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 1100ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.ciq-tile.is-in {
+  opacity: 1;
+  transform: none;
+}
+.ciq-wrapped {
+  transform: scale(0.94);
+  transition: transform 1400ms cubic-bezier(0.25, 0.1, 0.25, 1) 250ms;
+}
+.ciq-tile.is-in .ciq-wrapped {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ciq-tile,
+  .ciq-wrapped {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

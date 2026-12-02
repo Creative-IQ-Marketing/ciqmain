@@ -14,7 +14,10 @@ import { scrollToSection } from "./utils/scrollToSection";
 import { warmRoute } from "./utils/prefetchAssets";
 
 const HomeBundles = lazy(() => import("./components/home/HomeBundles"));
-const EventsShowcase = lazy(() => import("./components/home/EventsShowcase"));
+// Events section is paused for the holidays. To turn it back on, uncomment
+// this import and <EventsShowcase /> in HomePage below.
+// const EventsShowcase = lazy(() => import("./components/home/EventsShowcase"));
+const HolidaySpecial = lazy(() => import("./components/home/HolidaySpecial"));
 const Clients = lazy(() => import("./components/landing/Clients"));
 const About = lazy(() => import("./components/landing/About"));
 const ServicesShowcase = lazy(
@@ -144,6 +147,12 @@ function Layout() {
 
 function HomePage() {
   const { hash } = useLocation();
+  // Holiday special shows Dec 1 - Jan 6; index.html sets the flag before paint.
+  const [holidaySeason] = useState(
+    () =>
+      typeof document !== "undefined" &&
+      document.documentElement.dataset.season === "holiday",
+  );
 
   useEffect(() => {
     if (!hash) return;
@@ -163,7 +172,9 @@ function HomePage() {
       <StructuredData />
       <Hero />
       <Suspense fallback={null}>
-        <EventsShowcase />
+        {holidaySeason ? <HolidaySpecial /> : null}
+        {/* Paused for the holidays; uncomment (and its import above) to turn it back on. */}
+        {/* <EventsShowcase /> */}
         <Clients />
         <ServicesShowcase />
         <HomeBundles />

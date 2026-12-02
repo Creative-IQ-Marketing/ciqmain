@@ -5,6 +5,8 @@
     <meta charset="UTF-8" />
     <!-- Build-time page content is for crawlers; the app replaces it on mount. -->
     <style>#root[data-ssr]{visibility:hidden}</style>
+    <!-- Holiday special: on Dec 1 - Jan 6 (San Antonio time). ?season=holiday previews, ?season=off hides. -->
+    <script>(function(){try{var k="ciq-season",q=new URLSearchParams(location.search).get("season");if(q==="holiday"||q==="off")sessionStorage.setItem(k,q);var o=sessionStorage.getItem(k),p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"numeric",day:"numeric"}).formatToParts(new Date()),v=function(t){return+p.find(function(x){return x.type===t}).value},m=v("month"),d=v("day"),on=o?o==="holiday":m===12||(m===1&&d<=6);if(on)document.documentElement.setAttribute("data-season","holiday")}catch(e){}})()</script>
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
